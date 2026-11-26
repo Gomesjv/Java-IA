@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>Studyflow — seus estudos no ritmo certo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Studyflow, início">
+            <span class="brand-mark" aria-hidden="true">s</span>
+            <span>studyflow<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="sidebar-label">MENU</div>
+        <nav class="filter-nav" aria-label="Filtros de tarefas">
+            <button class="nav-link active" type="button" data-filter="all">
+                <span class="nav-icon" aria-hidden="true">▦</span>
+                Todas as tarefas <span class="nav-count" id="nav-all">0</span>
+            </button>
+            <button class="nav-link" type="button" data-filter="pending">
+                <span class="nav-icon" aria-hidden="true">◷</span>
+                Em andamento <span class="nav-count" id="nav-pending">0</span>
+            </button>
+            <button class="nav-link" type="button" data-filter="completed">
+                <span class="nav-icon" aria-hidden="true">✓</span>
+                Concluídas <span class="nav-count" id="nav-completed">0</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-tip">
+            <span class="tip-sparkle" aria-hidden="true">✦</span>
+            <p class="tip-title">Pequenos passos,<br>grandes conquistas.</p>
+            <p class="tip-copy">Seu progresso acontece uma sessão de cada vez.</p>
+        </div>
+        <div class="sidebar-footer"><span class="online-dot"></span> Seu espaço de estudos</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="mobile-brand">
+                <span class="brand-mark" aria-hidden="true">s</span>
+                <span>studyflow<span class="brand-dot">.</span></span>
+            </div>
+            <p class="date-label" id="today-label">Seu espaço de estudos</p>
+            <button class="button button-primary topbar-add" type="button" id="add-topic-button">
+                <span aria-hidden="true">＋</span> Nova tarefa
+            </button>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <p class="eyebrow">SEU PLANO DE ESTUDOS</p>
+                <h1>Olá, estudante <span aria-hidden="true">✦</span></h1>
+                <p class="welcome-copy">Organize suas metas e avance no seu próprio ritmo.</p>
+            </div>
+            <div class="welcome-decoration" aria-hidden="true">
+                <span class="decoration-circle"></span>
+                <span class="decoration-star">✳</span>
+                <span class="decoration-leaf">⌁</span>
+            </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Resumo dos estudos">
+            <article class="stat-card">
+                <div class="stat-icon lavender" aria-hidden="true">▦</div>
+                <div><p class="stat-label">Total de tarefas</p><p class="stat-value" id="total-count">0</p></div>
+                <span class="stat-decoration lavender-text" aria-hidden="true">↗</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon peach" aria-hidden="true">◷</div>
+                <div><p class="stat-label">Em andamento</p><p class="stat-value" id="pending-count">0</p></div>
+                <span class="stat-decoration peach-text" aria-hidden="true">◌</span>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon mint" aria-hidden="true">✓</div>
+                <div><p class="stat-label">Concluídas</p><p class="stat-value" id="completed-count">0</p></div>
+                <span class="stat-decoration mint-text" aria-hidden="true">✳</span>
+            </article>
+            <article class="stat-card progress-stat">
+                <div class="stat-icon blue" aria-hidden="true">◎</div>
+                <div class="progress-stat-content">
+                    <p class="stat-label">Seu progresso</p>
+                    <p class="stat-value"><span id="progress-value">0</span><small>%</small></p>
+                    <div class="progress-track"><span id="progress-bar"></span></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="plan-card" aria-live="polite">
+            <div class="plan-icon" aria-hidden="true">✦</div>
+            <div class="plan-copy">
+                <p class="plan-label">SUGESTÃO INTELIGENTE</p>
+                <h2 id="plan-headline">Preparando seu próximo foco...</h2>
+                <p id="plan-detail">Vamos organizar seus estudos.</p>
+            </div>
+            <button class="button button-soft" id="refresh-plan-button" type="button">Atualizar sugestão <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <section class="schedule-section" aria-labelledby="schedule-title">
+            <div class="schedule-heading">
+                <div>
+                    <p class="eyebrow">SEU PRÓXIMO PASSO, DIA A DIA</p>
+                    <h2 id="schedule-title">Cronograma de estudos</h2>
+                    <p class="schedule-description">Distribuí suas tarefas até os prazos. As sessões têm no máximo 50 minutos; faça uma pausa entre elas.</p>
+                </div>
+            </div>
+            <form class="schedule-controls" id="schedule-form">
+                <label class="daily-time-field">
+                    <span>Tempo disponível por dia</span>
+                    <span class="time-input-wrap">
+                        <input id="daily-minutes-input" type="number" min="15" max="720" step="15" value="120" required>
+                        <span>min</span>
+                    </span>
+                </label>
+                <fieldset class="study-days-field">
+                    <legend>Dias de estudo</legend>
+                    <div class="day-options">
+                        <label><input type="checkbox" name="studyDays" value="MONDAY" checked><span>Seg</span></label>
+                        <label><input type="checkbox" name="studyDays" value="TUESDAY" checked><span>Ter</span></label>
+                        <label><input type="checkbox" name="studyDays" value="WEDNESDAY" checked><span>Qua</span></label>
+                        <label><input type="checkbox" name="studyDays" value="THURSDAY" checked><span>Qui</span></label>
+                        <label><input type="checkbox" name="studyDays" value="FRIDAY" checked><span>Sex</span></label>
+                        <label><input type="checkbox" name="studyDays" value="SATURDAY"><span>Sáb</span></label>
+                        <label><input type="checkbox" name="studyDays" value="SUNDAY"><span>Dom</span></label>
+                    </div>
+                </fieldset>
+                <button class="button button-primary schedule-submit" id="generate-schedule-button" type="submit">Gerar cronograma <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="schedule-message" id="schedule-message" role="status" aria-live="polite"></p>
+            <div class="schedule-list" id="schedule-list" aria-live="polite"></div>
+        </section>
+
+        <section class="tasks-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">MANTENHA O FOCO</p>
+                    <h2>Minhas tarefas <span class="heading-count" id="heading-count">0</span></h2>
+                </div>
+                <div class="task-tools">
+                    <label class="search-box">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="search-input" type="search" placeholder="Buscar tarefa..." aria-label="Buscar tarefa">
+                    </label>
+                    <button class="button button-outline desktop-add" type="button" id="add-topic-button-secondary">
+                        <span aria-hidden="true">＋</span> Adicionar
+                    </button>
+                </div>
+            </div>
+            <div class="task-list" id="task-list" aria-live="polite"></div>
+        </section>
+        <footer class="page-footer">Feito para você aprender com mais leveza <span aria-hidden="true">♡</span></footer>
+    </main>
+</div>
+
+<dialog class="topic-dialog" id="topic-dialog" aria-labelledby="dialog-title">
+    <form class="topic-form" id="topic-form">
+        <div class="dialog-heading">
+            <div>
+                <p class="eyebrow">PLANEJE SEU PRÓXIMO PASSO</p>
+                <h2 id="dialog-title">Nova tarefa</h2>
+            </div>
+            <button class="icon-button dialog-close" type="button" id="close-dialog-button" aria-label="Fechar">×</button>
+        </div>
+        <label class="form-field">
+            <span>Nome da tarefa <b>*</b></span>
+            <input id="title-input" name="title" type="text" maxlength="120" placeholder="Ex.: Revisar biologia celular" required>
+        </label>
+        <label class="form-field">
+            <span>Descrição <small>opcional</small></span>
+            <textarea id="description-input" name="description" rows="3" maxlength="500" placeholder="Anote o que você precisa estudar..."></textarea>
+        </label>
+        <div class="form-row">
+            <label class="form-field">
+                <span>Matéria</span>
+                <input id="subject-input" name="subject" type="text" maxlength="50" placeholder="Ex.: Biologia">
+            </label>
+            <label class="form-field">
+                <span>Prazo</span>
+                <input id="due-date-input" name="dueDate" type="date" required>
+            </label>
+        </div>
+        <p class="ai-disclosure">Ao avaliar, o nome, a descrição, a matéria e o prazo serão enviados ao Gemini.</p>
+        <div class="assessment-result" id="assessment-result" hidden aria-live="polite">
+            <p class="assessment-result-title">Sugestão da IA</p>
+            <div class="assessment-values">
+                <span id="assessment-priority"></span>
+                <span id="assessment-minutes"></span>
+            </div>
+            <p class="assessment-reason" id="assessment-reason"></p>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+            <button class="button button-outline" id="cancel-dialog-button" type="button">Cancelar</button>
+            <button class="button button-soft" id="assess-task-button" type="button">✦ Avaliar tarefa</button>
+            <button class="button button-primary" type="submit" id="save-topic-button" disabled>Salvar tarefa <span aria-hidden="true">→</span></button>
+        </div>
+    </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
