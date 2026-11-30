@@ -1,7 +1,9 @@
-C:\Users\jvito\OneDrive\Documentos\java ia\studyflow-ai\src\main\java\com\exemplo\studyflow\controller\StudyController.java
-C:\Users\jvito\OneDrive\Documentos\java ia\studyflow-ai\src\main\java\com\exemplo\studyflow\model\StudyTopic.java
-C:\Users\jvito\OneDrive\Documentos\java ia\studyflow-ai\src\main\java\com\exemplo\studyflow\repository\StudyTopicRepository.java
-C:\Users\jvito\OneDrive\Documentos\java ia\studyflow-ai\src\main\java\com\exemplo\studyflow\service\AiStudyService.java
-C:\Users\jvito\OneDrive\Documentos\java ia\studyflow-ai\src\main\java\com\exemplo\studyflow\service\AiTaskAssessmentService.java
-C:\Users\jvito\OneDrive\Documentos\java ia\studyflow-ai\src\main\java\com\exemplo\studyflow\service\StudyTopicDataInitializer.java
-C:\Users\jvito\OneDrive\Documentos\java ia\studyflow-ai\src\main\java\com\exemplo\studyflow\StudyflowApplication.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\controller\AssistantController.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\controller\IndexController.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\controller\TopicController.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\dto\AssessmentResponse.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\dto\TopicRequest.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\model\Priority.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\model\Topic.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\repository\TopicRepository.java
+C:\Users\jvito\Documents\studyflow-ai\src\main\java\com\exemplo\studyflow\StudyflowApplication.java
